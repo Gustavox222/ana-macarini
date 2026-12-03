@@ -152,6 +152,23 @@
     sweepTw = G.fromTo(sweepEl, { attr: { x: -160 } }, { attr: { x: 640 }, duration: 1.3, ease: 'power2.inOut' });
   }
 
+  /* ------------------------------------------------------------ mapa do Google só depois do clique (privacidade)
+     sem JS, o botão é um link comum para o Google Maps */
+  var mapLoad = $('[data-map-load]');
+  var mapTpl = $('[data-map-tpl]');
+  if (mapLoad && mapTpl && mapTpl.content) {
+    mapLoad.addEventListener('click', function (e) {
+      e.preventDefault();
+      var frame = mapTpl.content.firstElementChild.cloneNode(true);
+      var box = mapTpl.parentNode;
+      var ph = $('[data-map-ph]', box);
+      box.appendChild(frame);
+      if (ph) ph.remove();
+      box.classList.add('is-live');
+      frame.focus();
+    });
+  }
+
   /* ------------------------------------------------------------ carrossel das avaliações */
   var track = $('[data-track]');
   if (track) {

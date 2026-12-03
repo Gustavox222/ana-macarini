@@ -25,7 +25,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/playfair-display-normal-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/jost-normal-latin.woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <script src="js/boot.js?v=1"></script>
 <script type="application/ld+json">
 {
@@ -455,8 +455,18 @@
       <h2 class="h2 h2--light" id="cont-t" data-split>Agende sua <em>avaliação</em></h2>
     </header>
     <div class="cont__grid">
-      <div class="map" data-reveal>
-        <iframe title="Mapa do consultório Dra. Ana Macarini no Boulevard Office &amp; Mall, R. Tiradentes, 299, Centro, Jacareí" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://maps.google.com/maps?q=Dra%20Ana%20Macarini%2C%20R.%20Tiradentes%2C%20299%20-%20Centro%2C%20Jacare%C3%AD%20-%20SP&amp;ll=-23.3062586,-45.9624574&amp;z=17&amp;hl=pt-BR&amp;output=embed"></iframe>
+      <div class="map" data-reveal data-map>
+        <!-- o mapa do Google só carrega depois do clique (nenhum dado vai ao Google antes disso) -->
+        <div class="map__ph" data-map-ph>
+          <img class="map__bg" loading="lazy" src="img/consultorio/clinica-700.webp" width="700" height="933" alt="">
+          <div class="map__card">
+            <span class="map__pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+            <p class="map__addr">Boulevard Office &amp; Mall<br>R. Tiradentes, 299 · Sala 1214 · Centro</p>
+            <a class="btn btn--gold" href="https://www.google.com/maps/place/Dra+Ana+Macarini/@-23.3062586,-45.9624574,17z/data=!3m1!4b1!4m6!3m5!1s0x94cdcb3878838cf3:0x76b76ffdcbe1519d!8m2!3d-23.3062586!4d-45.9624574!16s%2Fg%2F11lgkylt8k" target="_blank" rel="noopener" data-map-load><svg aria-hidden="true"><use href="#i-pin"/></svg>Ver o mapa interativo</a>
+            <p class="map__note">O mapa é do Google e só carrega quando você pede. <a href="politica-privacidade.html">Privacidade</a></p>
+          </div>
+        </div>
+        <template data-map-tpl><iframe title="Mapa do consultório Dra. Ana Macarini no Boulevard Office &amp; Mall, R. Tiradentes, 299, Centro, Jacareí" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen tabindex="0" src="https://maps.google.com/maps?q=Dra%20Ana%20Macarini%2C%20R.%20Tiradentes%2C%20299%20-%20Centro%2C%20Jacare%C3%AD%20-%20SP&amp;ll=-23.3062586,-45.9624574&amp;z=17&amp;hl=pt-BR&amp;output=embed"></iframe></template>
       </div>
       <div class="info">
         <div class="info__row">
@@ -540,6 +550,6 @@
 <script src="vendor/ScrollTrigger.min.js?v=1" defer></script>
 <script src="vendor/SplitText.min.js?v=1" defer></script>
 <script src="vendor/motion.js?v=1" defer></script>
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
